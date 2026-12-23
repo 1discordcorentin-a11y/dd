@@ -1,0 +1,15 @@
+-- oink.industries
+-- lua source: addons/cash_logistics_system/lua/entities/ubs_button/shared.lua
+ENT.Type = "anim"
+ENT.Base = "base_gmodentity"
+
+ENT.Spawnable = false
+ENT.AdminSpawnable = false
+
+if CLIENT then
+	ENT.PrintName = "Button"
+	ENT.Category = "Cash Logistics System"
+	ENT.Author = "Timmy"
+	ENT.Contact	= "http://steamcommunity.com/id/alshulgin"
+	ENT.Instructions = ""
+end

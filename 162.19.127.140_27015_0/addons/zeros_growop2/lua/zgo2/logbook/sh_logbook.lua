@@ -1,0 +1,109 @@
+-- oink.industries
+-- lua source: addons/zeros_growop2/lua/zgo2/logbook/sh_logbook.lua
+/*
+    Addon id: 64edeaec-8955-454a-aac4-1d19d72ee4af
+    Version: v1.6.5 (stable)
+*/
+
+zgo2 = zgo2 or {}
+zgo2.Logbook = zgo2.Logbook or {}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                       -- a8f37760d2bdad129bec4d9806402bda615a4c59389983ebaecffb7abcfbc94e
+
+// This keeps track who allows which player to share his logbook
+zgo2.Logbook.Share = zgo2.Logbook.Share or {}
+
+/*
+	[SteamID64] = {
+		[SteamID64] = true,
+		[SteamID64] = true,
+		[SteamID64] = true,
+		[SteamID64] = true,
+	}
+*/
+
+/*
+	Returns all the player steamdid64 which share their data with you and which you also share your data with
+*/
+function zgo2.Logbook.GetShared(ply)
+	local ply_steamid64 = ply:SteamID64()
+	if not zgo2.Logbook.Share[ply_steamid64] then zgo2.Logbook.Share[ply_steamid64] = {} end
+
+	// Get all the players which you share your and they share their data with.
+	local SharedPlayers = {}
+	for p_sid64,_ in pairs(zgo2.Logbook.Share[ply_steamid64]) do
+		if not zgo2.Logbook.Share[p_sid64] then zgo2.Logbook.Share[p_sid64] = {} end
+
+		// Does this player share his data with you?
+		if zgo2.Logbook.Share[p_sid64][ply_steamid64] then
+			SharedPlayers[p_sid64] = true
+		end
+	end
+	return SharedPlayers
+end
+
+if CLIENT then
+
+	/*
+		Send a net message to the SERVER and let the SERVER ask the player if he wants to share his logbook data with you
+	*/
+	function zgo2.Logbook.RequestShare(target)
+		net.Start("zgo2.Logbook.RequestShare")
+		net.WriteEntity(target)
+		net.SendToServer()
+	end
+
+	net.Receive("zgo2.Logbook.RequestShare", function(len,ply)
+
+		zgo2.Logbook.Share = {}
+
+		local count = net.ReadUInt(32)
+		for i = 1, count do
+			zgo2.Logbook.Share[ net.ReadString() ] = true
+		end
+
+		zgo2.Logbook.ShareList()
+	end)
+else
+
+	/*
+		Called from the CLIENT to ask another player if he wants to share his logbook data with the caller
+	*/
+	util.AddNetworkString("zgo2.Logbook.RequestShare")
+	net.Receive("zgo2.Logbook.RequestShare", function(len,ply)
+	    zclib.Debug_Net("zgo2.Logbook.RequestShare", len)
+	    if zclib.Player.Timeout(nil,ply) == true then return end
+
+	    local target = net.ReadEntity()
+		if not IsValid(target) then return end
+		if not target:IsPlayer() then return end
+
+		if ply == target then return end
+
+		local ply_steamid64 = ply:SteamID64()
+		if not ply_steamid64 then return end
+                                                                                                                                                                                                                                                                                                                                                                                                                                                       -- d79e4ed59b1d2a9cf5f5a6250df2711ba800cba9b0ee7e04d9a1c479680ba782
+
+		local target_steamid64 = target:SteamID64()
+		if not target_steamid64 then return end
+                                                                                                                                                                                                                                                                                                                                                                                                                                                       -- a8f37760d2bdad129bec4d9806402bda615a4c59389983ebaecffb7abcfbc94e
+
+		if not zgo2.Logbook.Share[ply_steamid64] then zgo2.Logbook.Share[ply_steamid64] = {} end
+
+		if zgo2.Logbook.Share[ply_steamid64][target_steamid64] then
+			zgo2.Logbook.Share[ply_steamid64][target_steamid64] = nil
+		else
+			zgo2.Logbook.Share[ply_steamid64][target_steamid64] = true
+		end
+                                                                                                                                                                                                                                                                                                                                                                                                                                                       -- 76561199048914768
+
+		net.Start("zgo2.Logbook.RequestShare")
+		net.WriteUInt(table.Count(zgo2.Logbook.Share[ply_steamid64]),32)
+		for k,_ in pairs(zgo2.Logbook.Share[ply_steamid64]) do
+			net.WriteString(k)
+		end
+		net.Send(ply)
+	end)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                       -- 76561199048914768
+
+end
+

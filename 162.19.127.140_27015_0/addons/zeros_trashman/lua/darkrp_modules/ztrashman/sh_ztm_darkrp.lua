@@ -1,0 +1,14 @@
+-- oink.industries
+-- lua source: addons/zeros_trashman/lua/darkrp_modules/ztrashman/sh_ztm_darkrp.lua
+-- KAVEN (23/09/2026) : ce module ne cree plus rien.
+--
+-- Il creait un metier « Smieciarz » (eboueur en polonais) dans une categorie
+-- « Producenci i wytwórcy » qui n'existe pas (une des deux erreurs Lua du
+-- serveur), en double de l'Eboueur de KAVEN, plus deux machines aux noms
+-- polonais reservees a ce metier.
+--
+-- L'Eboueur de KAVEN (darkrpmodification, jobs.lua) recoit l'aspirateur, les
+-- deux machines sont dans entities.lua (categorie « Recyclage »), et
+-- ztm_config.lua reconnait l'Eboueur comme ramasseur. Ce module passe AVANT
+-- jobs.lua : il ne pouvait pas viser TEAM_EBOUEUR lui-meme.
+
