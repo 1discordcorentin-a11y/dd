@@ -1,7 +1,0 @@
--- oink.industries
--- lua source: addons/kvn_wildfire/lua/kvn_wildfire/cl_sons_18.lua
-
-KVN_WF_SONS = KVN_WF_SONS or {}
-KVN_WF_SONS["voix_duel"] = KVN_WF_SONS["voix_duel"] or { n = 2 }
-KVN_WF_SONS["voix_duel"][2] = "wmE4QuHJwuG+X94vryfmzar/TaawVIFyeb01ry4gUrux6RwyrdwBURrXv19NQ5NPgxL+uADTFNfLFTZuAoAFbYZ/t42nqoIhowcAjBHZv2lErh2F1830Tlu29dBT6gF7xcWstzbfOq6ZddMAgMJSplUOrubSWIoaGuZXaoWwAF77/W3D4u8PI2LHOgf7PX3BYRK8pnUmSLACGyzQ6UgAA0NQFgrlkyU94gmxmJu++RxYo/91UWjc7V3hcKEwZ2LgYw8QvR6ZeuCss1Vv15+/nd8p1DV1Xqd4vtd1TMMYYKXVOH2aUYZqdX4O6DCJ2+oZcLmDUAO7MUo9ztFwrk0A87h2Y3nwoQHg+rJGooDq1zUcNv25TVuWEgD+yv0hRFHZsWjRumxba04XlbAn4KzAVlKQwDA3FF973Dvb+EMPPZfms/MVisPNR6HcOXQQnAiJ+UCZH7SEuulM1ZmSLV24O80lhq6M+sKxtpa/sYpV7T7n1Furj3fz3jxca1X45o8LMKeYVLitt4I3IvNos+6hxcOma03ApNYmP7+vfwvX3SIkVMIDEaa9Q2Z7rLo1Ypxhtv2tgg9APt0z/LPAfQAAXkk9NZHa/HFSxLyYSiC7n56k9eDE9mAZCbCyLsowQWaGxqbJypyP7eS5fa/kLZwjPe1pJbF03y5r+/Aak2ZsxZfFMWBGbwzObu87myMNFnt5aq8XZz7Cc0qPqgyE/0w741+T5Th8+3Voe2qrgQRtBdBYnfCjkGbidrI9GaO7i/RKQpnclWPJqymZtVvIktwVrySkFHvgcYIh2ijFs9slwAcIoazdgV7MISYA"
-
