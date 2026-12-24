@@ -1,3 +1,0 @@
--- oink.industries
--- lua source: addons/opti_sunseteasy_drogue_methsystem/lua/entities/mkmeth_resellbox/shared.lua
-return gluapack()()
