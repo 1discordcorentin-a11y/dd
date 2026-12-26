@@ -1,0 +1,9 @@
+-- oink.industries
+-- lua source: addons/arc9_lbdh/lua/arc9/common/localization/font_ko.lua
+L = {}
+
+/////////////////////////////////////// Font
+//////////////////// If a custom font should be used, rename the string. Useful for Pinyin, Kanji, etc.
+////////// Do not create a font file if your language does not need it
+
+L["font"] = "Malgun Gothic"
