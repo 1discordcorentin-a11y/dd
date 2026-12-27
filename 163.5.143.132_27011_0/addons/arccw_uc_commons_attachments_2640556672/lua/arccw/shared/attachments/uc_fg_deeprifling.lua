@@ -1,0 +1,25 @@
+-- oink.industries
+-- lua source: addons/arccw_uc_commons_attachments_2640556672/lua/arccw/shared/attachments/uc_fg_deeprifling.lua
+att.PrintName = "Deep Rifling"
+
+att.Icon = Material("entities/att/arccw_uc_deeprifling.png", "mips smooth")
+att.Description = "A custom tailored rifling scheme allows bullets to strike with greater impact, penetrating deeper."
+att.Desc_Pros = {
+}
+att.Desc_Cons = {
+}
+att.Desc_Neutrals = {
+}
+att.Slot = "uc_fg"
+att.AutoStats = true
+att.SortOrder = 1
+
+att.Hook_Compatible = function(wep)
+    if wep:GetIsShotgun() then
+        return false
+    end
+end
+
+att.Mult_Penetration = 1.25
+
+att.AttachSound = "arccw_uc/common/gunsmith/internal_modification.ogg"
