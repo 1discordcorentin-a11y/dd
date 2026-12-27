@@ -1,3 +1,0 @@
--- oink.industries
--- lua source: addons/sunseteasy_armes/lua/weapons/tfa_ins2_remington_m870.lua
-return gluapack()()

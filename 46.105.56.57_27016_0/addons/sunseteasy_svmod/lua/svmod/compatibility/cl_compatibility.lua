@@ -1,3 +1,0 @@
--- oink.industries
--- lua source: addons/sunseteasy_svmod/lua/svmod/compatibility/cl_compatibility.lua
--- (Le stub "vcmod" a été retiré : la commande vcmod ouvre désormais le menu.)
