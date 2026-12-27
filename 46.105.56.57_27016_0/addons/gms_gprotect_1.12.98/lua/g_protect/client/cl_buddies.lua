@@ -1,0 +1,180 @@
+-- oink.industries
+-- lua source: addons/gms_gprotect_1.12.98/lua/g_protect/client/cl_buddies.lua
+if gProtect.config.DisableBuddySystem then return end
+
+gProtect = gProtect or {}
+gProtect.BuddiesData = gProtect.BuddiesData or {}
+
+if (file.Exists( "gp_buddies.txt", "DATA" )) then
+	local data = file.Read( "gp_buddies.txt")
+	data = util.JSONToTable(data)
+
+	gProtect.BuddiesData = data or {}
+end
+
+local classtoInt = {
+	["weapon_physcannon"] = 1,
+	["weapon_physgun"] = 2,
+	["gmod_tool"] = 3,
+	["canProperty"] = 4,
+	["canUse"] = 5
+}
+
+local permissions = {
+	{title = slib.getLang("gprotect", gProtect.config.SelectedLanguage, "toolgun"), classname = "gmod_tool", int = 3},
+	{title = slib.getLang("gprotect", gProtect.config.SelectedLanguage, "gravity-gun"), classname = "weapon_physcannon", int = 1},
+	{title = slib.getLang("gprotect", gProtect.config.SelectedLanguage, "physgun"), classname = "weapon_physgun", int = 2},
+	{title = slib.getLang("gprotect", gProtect.config.SelectedLanguage, "canproperty"), classname = "canProperty", int = 4},
+	{title = slib.getLang("gprotect", gProtect.config.SelectedLanguage, "canuse"), classname = "canUse", int = 5}
+}
+
+local function handleBuddies(ply, weapon, int, forced)
+	if !IsValid(ply) or !weapon or !int then return end
+
+	local sid = ply:SteamID()
+	local lsid = LocalPlayer():SteamID()
+
+	gProtect.BuddiesData[lsid] = gProtect.BuddiesData[lsid] or {}
+	gProtect.BuddiesData[lsid][weapon] = gProtect.BuddiesData[lsid][weapon] or {}
+
+	local isBuddy = forced and forced or !gProtect.BuddiesData[lsid][weapon][sid]
+
+	net.Start("gP:Buddies")
+	net.WriteInt(ply:EntIndex(), 15)
+	net.WriteUInt(int, 3)
+	net.WriteBool(isBuddy)
+	net.SendToServer()
+
+	if !isBuddy then isBuddy = nil end
+
+	-- Rappel au serveur d'une permission deja enregistree : rien a reecrire sur le disque
+	if forced and gProtect.BuddiesData[lsid][weapon][sid] then return end
+
+	gProtect.BuddiesData[lsid][weapon][sid] = isBuddy
+
+	if(file.Exists( "gp_buddies.txt", "DATA" )) then
+		local data = file.Read( "gp_buddies.txt")
+		data = util.JSONToTable(data) or {}
+
+		data[lsid] = data[lsid] or {}
+		data[lsid][weapon] = data[lsid][weapon] or {}
+		data[lsid][weapon][sid] = isBuddy
+		
+		file.Write("gp_buddies.txt", util.TableToJSON(data))
+	else
+		local data = {[lsid] = {[weapon] = {[sid] = isBuddy}}}
+		file.Write("gp_buddies.txt", util.TableToJSON(data))
+	end
+end
+
+-- SUNSET 21/12/2026 : le serveur ignore un message recu moins de 0,1 s apres le precedent (sv_buddies.lua) :
+-- a la connexion ou a l'arrivee d'un ami, seule la premiere permission etait retablie. Elles partent
+-- maintenant une par une, toutes les 0,2 s.
+local tAttente = {}
+local function rappelBuddy(ply, weapon, int)
+	tAttente[#tAttente + 1] = { ply, weapon, int }
+	if timer.Exists("gP:RappelBuddies") then return end
+	timer.Create("gP:RappelBuddies", .2, 0, function()
+		local t = table.remove(tAttente, 1)
+		if !t then timer.Remove("gP:RappelBuddies") return end
+		-- Permission retiree dans le menu pendant l'attente : on ne la redonne pas
+		local lply = LocalPlayer()
+		local d = IsValid(t[1]) and IsValid(lply) and gProtect.BuddiesData[lply:SteamID()]
+		if d and d[t[2]] and d[t[2]][t[1]:SteamID()] then handleBuddies(t[1], t[2], t[3], true) end
+	end)
+end
+
+local function openBuddies()
+	local buddies = vgui.Create("SFrame")
+    buddies:SetSize(slib.getScaledSize(400, "x"),slib.getScaledSize(370, "y"))
+    :setTitle(slib.getLang("gprotect", gProtect.config.SelectedLanguage, "buddies-title"))
+    :Center()
+    :addCloseButton()
+    :MakePopup()
+
+	local player_list = vgui.Create("SListPanel", buddies.frame)
+    player_list:setTitle(slib.getLang("gprotect", gProtect.config.SelectedLanguage, "player-list"))
+	:addSearchbar()
+	:Dock(FILL)
+	:DockMargin(slib.getTheme("margin"),slib.getTheme("margin"),slib.getTheme("margin"),slib.getTheme("margin"))
+
+    for k,v in pairs(player.GetAll()) do
+        if v:IsBot() or v == LocalPlayer() then continue end
+		local _, entry = player_list:addEntry(v)
+		if v:GetFriendStatus() == "friend" then entry:SetZPos(-10) end
+	end
+	
+	for k,v in ipairs(permissions) do
+		local _, bttn = player_list:addButton(v.title, function() handleBuddies(player_list.selected, v.classname, v.int) end)
+		bttn:setToggleable(true)
+
+		bttn.toggleCheck = function()
+			local lply = LocalPlayer()
+			local ply = player_list.selected
+
+			if !ply or !lply then return slib.getTheme("maincolor", 20) end
+
+			local lsid = lply:SteamID()
+			local sid = ply:SteamID()
+
+			return (gProtect.BuddiesData[lsid] and gProtect.BuddiesData[lsid][v.classname] and gProtect.BuddiesData[lsid][v.classname][sid] and true or false)
+		end
+	end
+end
+
+// SUNSET PERF 28/10/2026 : capture client du 28/10 : 0,065 ms et 101 Ko/s par image. Sans liste d'amis
+// (presque tout le monde), la boucle du bas sortait des le 1er joueur (return) avant hook.Remove : ce
+// Think tournait a chaque image pour toujours, en recreant le hook OnEntityCreated et la liste des
+// joueurs. Meme attente (il s'arrete quand une liste d'amis existe), mais le hook n'est pose qu'une
+// fois et on teste la liste d'amis avant de parcourir les joueurs.
+local joinedFriendsHookAdded = false
+
+// SUNSET PERF 21/12/2026 : 4 fois par seconde au lieu de chaque image
+hook.Remove("Think", "gP:WaitOnLocalPlayer")
+timer.Create("gP:WaitOnLocalPlayer", .25, 0, function()
+	if !IsValid(LocalPlayer()) then return end
+	if !joinedFriendsHookAdded then
+		joinedFriendsHookAdded = true
+
+		hook.Add("OnEntityCreated", "gP:HandleJoinedFriends", function(ent)
+			if ent:IsPlayer() then
+				local lply = LocalPlayer()
+
+				if !IsValid(lply) then return end
+
+				local lsid = lply:SteamID()
+				local sid = ent:SteamID()
+				if !gProtect.BuddiesData[lsid] then return end
+				for k,v in pairs(gProtect.BuddiesData[lsid]) do
+					if v[sid] then
+						rappelBuddy(ent, k, classtoInt[k])
+					end
+				end
+			end
+		end)
+	end
+
+	if !gProtect.BuddiesData[LocalPlayer():SteamID()] then return end
+
+	for k,ply in ipairs(player.GetAll()) do
+		local lsid = LocalPlayer():SteamID()
+		local sid = ply:SteamID()
+		if !gProtect.BuddiesData[lsid] then return end
+		for k,v in pairs(gProtect.BuddiesData[lsid]) do
+			if v[sid] then
+				rappelBuddy(ply, k, classtoInt[k])
+			end
+		end
+	end
+
+	timer.Remove("gP:WaitOnLocalPlayer")
+end)
+
+list.Set("DesktopWindows", "gp_buddies",{
+	title = "gP: Buddies",
+	icon = "gProtect/buddies.png",
+	init = openBuddies
+})
+
+concommand.Add("buddies", openBuddies)
+concommand.Add("gp_buddies", openBuddies)

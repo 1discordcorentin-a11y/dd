@@ -1,0 +1,3 @@
+-- oink.industries
+-- lua source: addons/sunseteasy_kitreparation/lua/entities/sunseteasy_kitreparation_npc/shared.lua
+return gluapack()()
