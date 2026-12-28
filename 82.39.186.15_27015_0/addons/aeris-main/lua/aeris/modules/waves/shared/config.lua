@@ -1,0 +1,85 @@
+-- oink.industries
+-- lua source: addons/aeris-main/lua/aeris/modules/waves/shared/config.lua
+Aeris.Waves = Aeris.Waves or {}
+
+Aeris.Waves.Config = {
+	SeaLevels = {
+		rp_aeris_v1 = -3008,
+		rp_aeris_v2 = -3008,
+		rp_aeris_test = -3008,
+	},
+	Period = 600,
+	Swell = {
+		{0.9397, 0.3420, 0.002618, 30, 1.256637},
+		{0.7660, 0.6428, 0.004054, 23, 1.560324},
+		{0.9962, -0.0872, 0.006614, 15, 1.989675},
+		{0.5736, 0.8192, 0.009973, 9.5, 2.450442},
+		{0.9063, -0.4226, 0.015708, 5.5, 3.068289},
+		{0.1736, 0.9848, 0.023271, 3.4, 3.738495},
+		{0.7071, -0.7071, 0.036960, 1.9, 4.712389},
+	},
+	CalmHeight = 0.2,
+	StormHeight = 1.3,
+	CalmShore = 16,
+	StormShore = 54,
+	BlendSpeed = 0.15,
+	DrawHeight = 7000,
+	NearDistance = 2600,
+	MiddleDistance = 6500,
+	DropDelay = 20,
+	WakeSwimmers = 12,
+	SideMargin = 5000,
+	CalmMinimum = 0.25,
+	CalmReach = 600,
+	CalmModels = {
+		["models/aeris/etage2/ponton.mdl"] = 110,
+		["models/aeris/etage2/voilier_cotier.mdl"] = 200,
+		["models/aeris/import/lumiose_red_canopy_canal_boat_s160.mdl"] = 200,
+		["models/aeris/import/lumiose_blue_canopy_canal_boat_s160.mdl"] = 200,
+		["models/aeris/etage2/ferry_du_port.mdl"] = 500,
+	},
+	Floaters = {
+		["models/aeris/flottant/voilier_cotier.mdl"] = {
+			Model = "models/aeris/etage2/voilier_cotier.mdl",
+			HalfLength = 38,
+			HalfWidth = 105,
+			Tilt = 0.6,
+			Distance = 8900,
+			HullRadius = 200,
+		},
+		["models/aeris/flottant/lumiose_red_canopy_canal_boat_s160.mdl"] = {
+			Model = "models/aeris/import/lumiose_red_canopy_canal_boat_s160.mdl",
+			HalfLength = 95,
+			HalfWidth = 40,
+			Tilt = 0.6,
+			Distance = 8900,
+			HullRadius = 200,
+		},
+		["models/aeris/flottant/lumiose_blue_canopy_canal_boat_s160.mdl"] = {
+			Model = "models/aeris/import/lumiose_blue_canopy_canal_boat_s160.mdl",
+			HalfLength = 95,
+			HalfWidth = 40,
+			Tilt = 0.6,
+			Distance = 8900,
+			HullRadius = 200,
+		},
+		["models/aeris/flottant/peche_bouee.mdl"] = {
+			Model = "models/aeris/etage2/peche_bouee.mdl",
+			HalfLength = 16,
+			HalfWidth = 16,
+			Tilt = 1,
+			Distance = 5000,
+		},
+	},
+	FloaterMaterials = "models/aeris/flottant/",
+	SeaMaterials = {
+		"aeris/etage2/m_ecume",
+		"aeris/etage2/m_vague",
+		"aeris/biomes/m_mailles_a_0",
+		"aeris/biomes/m_mailles_b_0",
+	},
+	SeaModelMaterial = "aeris/etage2/m_m9_%d_%d",
+	SeaModelColumns = 18,
+	SeaModelRows = 28,
+}
+
