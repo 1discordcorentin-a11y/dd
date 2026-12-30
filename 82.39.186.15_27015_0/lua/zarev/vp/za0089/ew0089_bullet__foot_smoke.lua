@@ -1,0 +1,420 @@
+-- oink.industries
+-- lua source: lua/zarev/vp/za0089/ew0089_bullet__foot_smoke.lua
+local H = ...
+local clamp = H.clamp
+local cos = H.cos
+local exp2 = H.exp2
+local f2i = H.f2i
+local floor = H.floor
+local fma = H.fma
+local i2f = H.i2f
+local mn = H.mn
+local rsq = H.rsq
+local sin = H.sin
+local sqrt = H.sqrt
+local toint = H.toint
+local trunc = H.trunc
+local K, Z, A, D, W, S, SI = {}, {}
+local function pre(a, d, w, s, si)
+	A, D, W, S, SI = a, d, w, s, si
+	local r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32
+	r1 = A.LocalVecAttr[4]
+	K[1] = (r1 > D[2][1])
+	K[2] = (not K[1])
+	if K[1] then
+		r2 = W[18][2]
+	else
+		r2 = 0
+	end
+	if K[1] then
+		r3 = (r2 * 5.0)
+		K[3] = f2i(r3)
+	else
+		K[3] = 0
+	end
+	K[4] = K[3]
+	if (not K[2]) then
+	else
+		r3 = (0.0 - r1)
+		r1 = (r3 + D[2][1])
+		r3 = A.LocalPosAttr[4]
+		r2 = trunc(r3)
+		r3 = toint(r2)
+		K[5] = (r1 >= r3)
+		K[6] = (not K[5])
+		if K[5] then
+			r2 = W[18][2]
+		else
+			r2 = 0
+		end
+		if K[5] then
+			r4 = (r2 * 5.0)
+			K[4] = f2i(r4)
+		end
+		if (not K[6]) then
+		else
+			r4 = (D[8][1] * D[8][1])
+			r2 = (D[9][1] * D[9][1])
+			r5 = fma(D[8][2], D[8][2], r4)
+			r4 = (D[10][1] * D[10][1])
+			r6 = fma(D[9][2], D[9][2], r2)
+			r2 = fma(D[10][2], D[10][2], r4)
+			r4 = A.RandomAttr[1]
+			r7 = fma(D[8][3], D[8][3], r5)
+			r5 = fma(D[9][3], D[9][3], r6)
+			r6 = sqrt(r7)
+			r8 = fma(D[10][3], D[10][3], r2)
+			r2 = sqrt(r5)
+			r9 = sqrt(r8)
+			r10 = (r6 > 0.0)
+			r6 = A.ScaleAttr[1]
+			r11 = (r2 > 0.0)
+			r2 = (r9 > 0.0)
+			r9 = mn(0.0, r4)
+			if r10 then
+				r12 = rsq(r7)
+				r7 = r12
+			else
+				r7 = 0
+			end
+			r12 = r7
+			if (not r10) then
+				r12 = 0
+			end
+			K[27] = r12
+			if r11 then
+				r7 = rsq(r5)
+				r5 = r7
+			else
+				r5 = 0
+			end
+			r7 = r5
+			if r2 then
+				r5 = rsq(r8)
+				r8 = r5
+			else
+				r8 = 0
+			end
+			r5 = r8
+			r8 = (r9 + (-0.0))
+			r9 = clamp(r8, 0.0, 1.0)
+			if (not r11) then
+				r7 = 0
+			end
+			K[12] = r7
+			if (not r2) then
+				r5 = 0
+			end
+			K[18] = r5
+			r8 = (r9 + r6)
+			if r10 then
+				r6 = (r12 * D[8][1])
+				K[29] = r6
+			else
+				K[29] = 0
+			end
+			if r10 then
+				r6 = (r12 * D[9][1])
+				K[8] = r6
+			else
+				K[8] = 0
+			end
+			if r11 then
+				r6 = (r7 * D[8][2])
+				K[23] = r6
+			else
+				K[23] = 0
+			end
+			if r11 then
+				r6 = (r7 * D[9][2])
+				K[7] = r6
+			else
+				K[7] = 0
+			end
+			if r2 then
+				r6 = (r5 * D[8][3])
+				r9 = r6
+			else
+				r9 = 0
+			end
+			K[24] = r9
+			if r2 then
+				r9 = (r5 * D[9][3])
+				K[13] = r9
+			else
+				K[13] = 0
+			end
+			if r10 then
+				r10 = (r12 * D[10][1])
+				K[27] = r10
+			end
+			if r11 then
+				r11 = (r7 * D[10][2])
+				K[12] = r11
+			end
+			if r2 then
+				r11 = (r5 * D[10][3])
+				K[18] = r11
+			end
+			if (not r2) then
+				K[24] = 0
+			end
+			r2 = (1.0 / r3)
+			r3 = (r1 * r2)
+			r2 = A.RandomAttr[3]
+			r11 = A.RandomAttr[2]
+			r5 = (r4 * 2.0)
+			r7 = floor(r5)
+			r5 = (r2 * 2.0)
+			r10 = (r11 * 2.0)
+			r12 = floor(r5)
+			r5 = floor(r10)
+			r10 = (r12 < 0.0)
+			r9 = (r10 and 1.0 or 0.0)
+			r10 = (r12 > 0.0)
+			r12 = (r10 and 1.0 or 0.0)
+			r10 = (r7 < 0.0)
+			r6 = (r10 and 1.0 or 0.0)
+			r10 = (r3 + 0)
+			r13 = (r7 > 0.0)
+			r7 = (r13 and 1.0 or 0.0)
+			r13 = (r3 + (-0.23999999463558197))
+			r14 = (r5 < 0.0)
+			r15 = (r14 and 1.0 or 0.0)
+			r14 = (r5 > 0.0)
+			r5 = (r14 and 1.0 or 0.0)
+			r14 = fma(r10, 0.81245357780268823, 1.5436700582504272)
+			r16 = fma(r10, 0, 1)
+			r17 = fma(r10, 0.81245357780268823, 1.5436700582504272)
+			r10 = (0.0 - r9)
+			r9 = (r10 + r12)
+			r10 = (r11 + r2)
+			r12 = (r4 + r11)
+			r18 = (0.0 - r6)
+			r6 = (r18 + r7)
+			r7 = fma(0.20322376032486258, r13, 1.7092499732971191)
+			r18 = fma(0, r13, 1)
+			r19 = (r3 + (-0.10999999940395355))
+			r20 = fma(0.20322376032486258, r13, 1.7092499732971191)
+			r13 = (0.0 - r15)
+			r15 = (r13 + r5)
+			r5 = (r3 >= 0)
+			r13 = (r5 and 1.0 or 0.0)
+			r5 = fma(r10, 0.5, (-0.5))
+			r10 = fma(r12, 0.5, (-0.5))
+			r12 = (r1 * (-0.089267341756292667))
+			r21 = fma(0.58623095975402539, r19, 1.6330399513244629)
+			r22 = fma(0, r19, 1)
+			r23 = fma(0.58623095975402539, r19, 1.6330399513244629)
+			r19 = (r3 >= 0.10999999940395355)
+			r24 = (r19 and 1.0 or 0.0)
+			r19 = (r4 + r2)
+			r25 = fma(r13, (-1), 1)
+			r26 = fma(r13, (-1.5436700582504272), 1.5436700582504272)
+			r27 = (r10 * 0)
+			r10 = A.InitRotateAttr[1]
+			r28 = A.InitRotateAttr[2]
+			r29 = A.InitRotateAttr[3]
+			r30 = exp2(r12)
+			r12 = fma(r19, 0.5, (-0.5))
+			r19 = (0.0 - r24)
+			r31 = fma(r13, r19, r13)
+			r19 = (r3 >= 0.23999999463558197)
+			r32 = (r19 and 1.0 or 0.0)
+			r19 = fma(r13, (-1.5436700582504272), 1.5436700582504272)
+			r13 = (r5 * 0)
+			r5 = (r12 * 0)
+			r12 = fma(r16, r31, r25)
+			r16 = (0.0 - r32)
+			r25 = fma(r24, r16, r24)
+			r16 = fma(r14, r31, r19)
+			r14 = (r3 >= 1)
+			r3 = (r14 and 1.0 or 0.0)
+			r14 = fma(r17, r31, r26)
+			r26 = fma(r27, 2.0, 0)
+			r27 = (r15 * 0)
+			r15 = fma(r13, 2.0, 0.01745329238474369)
+			r13 = fma(r5, 2.0, 0)
+			r5 = fma(r30, (-16.666666004392862), 16.666666004392862)
+			r30 = fma(r21, r25, r16)
+			r21 = (0.0 - r3)
+			r16 = fma(r32, r21, r32)
+			r32 = fma(r22, r25, r12)
+			r12 = (r9 * 0)
+			r9 = A.ScaleAttr[3]
+			r22 = fma(r23, r25, r14)
+			r25 = (r26 * r27)
+			r23 = (r6 * 0)
+			r6 = fma(r7, r16, r30)
+			r7 = fma(r18, r16, r32)
+			r32 = (r15 * r12)
+			r18 = fma(r20, r16, r22)
+			r22 = A.ScaleAttr[2]
+			r20 = fma(r25, (-2.0), r26)
+			r26 = (r27 * r10)
+			r27 = (r23 * r29)
+			r25 = (r12 * r28)
+			r12 = fma(r32, (-2.0), r15)
+			r32 = (r13 * r23)
+			r23 = fma(r26, (-2.0), r10)
+			r10 = fma(r27, (-2.0), r29)
+			r27 = fma(r25, (-2.0), r28)
+			r28 = (r4 + (-0.5))
+			r4 = (r2 + (-0.5))
+			r2 = (r11 + (-0.5))
+			r11 = fma(r32, (-2.0), r13)
+			r13 = fma(r3, 1, r7)
+			r7 = fma(r28, 0, r23)
+			r23 = A.ScaleAttr[4]
+			r28 = fma(r4, 0, r10)
+			r10 = fma(r2, 6.2831854820251465, r27)
+			r2 = (r1 + D[2][4])
+			r1 = fma(r3, 1.8637000322341919, r6)
+			r6 = fma(r3, 1.8637000322341919, r18)
+			r3 = fma(r20, r5, r7)
+			r20 = fma(r11, r5, r28)
+			r28 = A.LocalVecAttr[1]
+			r11 = A.LocalVecAttr[2]
+			r7 = A.LocalVecAttr[3]
+			r18 = fma(r12, r5, r10)
+			r12 = A.LocalPosAttr[1]
+			r10 = A.LocalPosAttr[2]
+			r5 = A.LocalPosAttr[3]
+			r27 = (r13 * r22)
+			r22 = (r2 * r2)
+			r13 = (r8 * r1)
+			r1 = sin(r20)
+			K[28] = (r27 * D[3][3])
+			r27 = cos(r20)
+			r20 = cos(r3)
+			r8 = (r22 * 0)
+			r22 = sin(r3)
+			r3 = cos(r18)
+			r4 = (r6 * r9)
+			r9 = sin(r18)
+			K[22] = (r13 * D[3][2])
+			r13 = (r8 * 0.5)
+			r18 = (r13 * (-1))
+			r13 = (r8 * 0.5)
+			r6 = (r13 * 0)
+			r13 = (r8 * 0.5)
+			r8 = (r13 * 0)
+			r13 = fma(r2, r28, r8)
+			K[14] = (0.0 - r1)
+			K[9] = (r27 * r3)
+			K[10] = (r27 * r20)
+			K[11] = (r4 * D[3][4])
+			r4 = (r20 * r3)
+			r8 = (r22 * r9)
+			r28 = fma(r2, r11, r18)
+			r18 = (r20 * r9)
+			K[15] = fma(r1, r4, r8)
+			r20 = (r22 * r3)
+			K[21] = (r27 * r9)
+			K[26] = (r27 * r22)
+			r22 = fma(r2, r7, r6)
+			r2 = fma(r13, r23, r12)
+			r12 = (0.0 - r20)
+			K[19] = fma(r1, r18, r12)
+			r12 = (0.0 - r18)
+			K[30] = fma(r1, r20, r12)
+			r20 = fma(r22, r23, r5)
+			K[25] = fma(r1, r8, r4)
+			r8 = fma(r28, r23, r10)
+			r10 = (r2 * D[4][1])
+			r23 = (r2 * D[6][1])
+			r28 = (r2 * D[5][1])
+			r2 = fma(r8, D[4][2], r10)
+			r10 = fma(r8, D[5][2], r28)
+			r28 = fma(r20, D[4][3], r2)
+			r2 = fma(r20, D[5][3], r10)
+			r10 = fma(r8, D[6][2], r23)
+			K[20] = (r28 + D[4][4])
+			K[17] = (r2 + D[5][4])
+			r2 = fma(r20, D[6][3], r10)
+			K[16] = (r2 + D[6][4])
+		end
+	end
+end
+local function vert(px, py, pz, tu, tv, nx, ny, nz, vid)
+	local r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12
+	if K[1] then
+		r1 = i2f(K[3])
+	else
+		r1 = 0
+	end
+	if (not K[2]) then
+		r2 = 1
+		r3 = 0
+		r4 = 0
+	else
+		if K[5] then
+			r1 = i2f(K[4])
+		end
+		if (not K[6]) then
+			r2 = 1
+			r3 = 0
+			r4 = 0
+		else
+			r5 = px
+			r6 = py
+			r7 = pz
+			r8 = fma(0.5, 0, r6)
+			r6 = fma(0.5, 0, r5)
+			r5 = (K[28] * r8)
+			r8 = (K[22] * r6)
+			r6 = (r5 * K[14])
+			r9 = fma(r8, K[9], r6)
+			r6 = (r5 * K[10])
+			r10 = (K[11] * r7)
+			r7 = fma(r8, K[15], r6)
+			r6 = fma(K[21], r10, r9)
+			r9 = (r5 * K[26])
+			r11 = fma(K[19], r10, r7)
+			r7 = (0.0 + r6)
+			r6 = (0.0 * r5)
+			r5 = fma(r8, K[30], r9)
+			r9 = (0.0 + r11)
+			r11 = (r7 * K[29])
+			r12 = fma(0.0, r8, r6)
+			r8 = fma(K[25], r10, r5)
+			r5 = (r7 * K[8])
+			r6 = fma(r9, K[23], r11)
+			r11 = fma(0.0, r10, r12)
+			r10 = (0.0 + r8)
+			r8 = (r7 * K[27])
+			r7 = fma(r9, K[7], r5)
+			r5 = fma(r10, K[24], r6)
+			r6 = (r11 + 1.0)
+			r11 = fma(r9, K[12], r8)
+			r9 = fma(r10, K[13], r7)
+			r7 = fma(K[20], r6, r5)
+			r5 = fma(r10, K[18], r11)
+			r10 = fma(K[17], r6, r9)
+			r9 = (r7 * W[11][1])
+			r11 = (r7 * W[10][1])
+			r8 = (r7 * W[9][1])
+			r12 = (r7 * W[8][1])
+			r7 = fma(K[16], r6, r5)
+			r6 = fma(r10, W[11][2], r9)
+			r9 = fma(r10, W[10][2], r11)
+			r11 = fma(r10, W[9][2], r8)
+			r8 = fma(r10, W[8][2], r12)
+			r12 = fma(r7, W[11][3], r6)
+			r6 = fma(r7, W[10][3], r9)
+			r9 = fma(r7, W[9][3], r11)
+			r11 = fma(r7, W[8][3], r8)
+			r8 = (r12 + W[11][4])
+			r12 = (r6 + W[10][4])
+			r6 = (r9 + W[9][4])
+			r9 = (r11 + W[8][4])
+			r3 = r9
+			r4 = r6
+			r1 = r12
+			r2 = r8
+		end
+	end
+	return r3, r4, r1, r2
+end
+return {pre = pre, vert = vert}
+
