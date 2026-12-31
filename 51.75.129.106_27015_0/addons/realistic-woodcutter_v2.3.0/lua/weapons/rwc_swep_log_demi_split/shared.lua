@@ -1,0 +1,79 @@
+-- oink.industries
+-- lua source: addons/realistic-woodcutter_v2.3.0/lua/weapons/rwc_swep_log_demi_split/shared.lua
+/*
+    Addon id: 0bfa7c6e-0f6c-4756-928b-083281ad04b3
+    Version: v2.3.0 (stable)
+*/
+
+SWEP.Category = "Woodcutter_Weapons"
+SWEP.PrintName = "Demi Splited Log"
+SWEP.Author = "Kobralost and jhon Smith"
+SWEP.ViewModel = "models/wasted/kobralost_rwc_split_log_demi_c.mdl"
+SWEP.ViewModelFOV = 45
+SWEP.WorldModel = "models/props_rwc/rwc_split_log_demi.mdl"
+SWEP.Spawnable = false
+SWEP.AdminOnly = false
+SWEP.HoldType = "grenade"
+
+SWEP.Primary.ClipSize = -1
+SWEP.Primary.DefaultClip = -1
+SWEP.Primary.Automatic = false
+SWEP.Primary.Ammo = "none"
+
+SWEP.Secondary.ClipSize = -1
+SWEP.Secondary.DefaultClip = -1
+SWEP.Secondary.Automatic = false
+SWEP.Secondary.Ammo = "none"
+
+function SWEP:Initialize()
+	self:SetHoldType(self.HoldType)
+end
+
+function SWEP:CanPrimaryAttack() end
+function SWEP:CanSecondaryAttack() end
+
+if CLIENT then
+	local WorldModel = ClientsideModel(SWEP.WorldModel)
+
+	WorldModel:SetSkin(1)
+	WorldModel:SetNoDraw(true)
+
+	function SWEP:DrawWorldModel()
+		local _Owner = self:GetOwner()
+
+		if (IsValid(_Owner)) then
+                                                                                                                                                                                                                                                                                                                                                                                                                                                       -- f5f5b42427a9a50ef59365c4f6369509f32b4a22486400a9c1a6b2a3cc71e0f6
+
+			local offsetVec = Vector(-2, 10, -8)
+			local offsetAng = Angle(180, 180, -90)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                       -- 76561198300513441
+			
+			local boneid = _Owner:LookupBone("ValveBiped.Bip01_R_Hand")
+			if !boneid then return end
+                                                                                                                                                                                                                                                                                                                                                                                                                                                       -- 76561198300513464
+                                                                                                                                                                                                                                                                                                                                                                                                                                                       -- 9efeb3dc5ac81d188e0890cb2434026a7617827b2d96b5efd47c5a16f35d3009
+
+			local matrix = _Owner:GetBoneMatrix(boneid)
+			if !matrix then return end
+
+			local newPos, newAng = LocalToWorld(offsetVec, offsetAng, matrix:GetTranslation(), matrix:GetAngles())
+
+			WorldModel:SetPos(newPos)
+			WorldModel:SetAngles(newAng)
+
+			local mat = Matrix()
+			mat:Scale(Vector(0.5,0.5,0.5))
+			WorldModel:EnableMatrix("RenderMultiply", mat)
+
+            WorldModel:SetupBones()
+		else
+			WorldModel:SetPos(self:GetPos())
+			WorldModel:SetAngles(self:GetAngles())
+		end
+
+		WorldModel:DrawModel()
+	end
+	WorldModel:SetModelScale( WorldModel:GetModelScale() * 1.5, 0 )
+end
+                                                                                                                                                                                                                                                                                                                                                                                                                                                       -- 76561198300513464
+
