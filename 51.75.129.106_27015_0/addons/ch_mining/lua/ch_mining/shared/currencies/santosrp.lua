@@ -1,0 +1,25 @@
+-- oink.industries
+-- lua source: addons/ch_mining/lua/ch_mining/shared/currencies/santosrp.lua
+CH_Mining.Currencies[ "santosrp" ] = {
+	Name = "SantosRP Money",
+	
+	AddMoney = function( ply, amount )
+		ply:AddMoney( amount )
+	end,
+	
+	TakeMoney = function( ply, amount )
+		ply:AddMoney( -amount )
+	end,
+	
+	GetMoney = function( ply )
+		return ply:GetMoney()
+	end,
+	
+	CanAfford = function( ply, amount )
+		return ply:CanAfford( amount )
+	end,
+	
+	FormatMoney = function( amount )
+		return "$" .. string.Comma( amount )
+	end,
+}
